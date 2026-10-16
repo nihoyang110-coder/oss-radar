@@ -1,11 +1,60 @@
 {
-  "id": "mock-interview",
-  "change": "",
+  "build": {
+    "gap": "三者都没有日本語面接的题库与礼仪（自己紹介、志望動機、転職理由、逆質問）和日文语音栈；语音依赖中国云厂商或 Azure；都不读日式履歴書。",
+    "plan": "以 Aural 的练习模式为底（MIT、通道全），语音中继换成支持日语的 Realtime 模型，题库用自有职位数据与履歴書生成，评分表加日语敬语与表达维度；复盘流程参考 OfferPilot。DeepInterview（Apache-2.0，语音优先多语言）首个版本 2026-06-24 未满 4 个月，下次复核再评。",
+    "priority": "中",
+    "verdict": "二次开发"
+  },
+  "change": "初次调研：入选 InterviewGuide、Aural、OfferPilot，均无日本語面接支持，判为二次开发（中）；liftoff、Interviewer（IliaLarchenko）超 6 个月无推送出局；ai_mock_interviews、interview-skills 无许可证出局；DeepInterview 未满 4 个月暂不入围。星数取 GitHub 当日，近 30 天增长取 OSS Insight 近 28 天统计。",
   "group": "求职与职业",
+  "id": "mock-interview",
   "name": "模拟面试",
   "note": "AI 面试官按职位出题、语音对答、评分与复盘，为正式面试做准备。",
   "order": 28,
-  "status": "待调研",
-  "top": [],
-  "updatedAt": ""
+  "status": "已调研",
+  "top": [
+    {
+      "alt": "牛客 AI 模拟面试 / Final Round AI",
+      "caution": "语音栈绑定阿里云千问 ASR/TTS（DashScope 密钥）；题库与评估面向中国技术岗，无日文；无正式 release（仓库 2026-01 创建）；AGPL。",
+      "growth30": "+130",
+      "lastPush": "2026-10-08",
+      "license": "AGPL-3.0",
+      "name": "InterviewGuide",
+      "rank": 1,
+      "repo": "Snailclimb/interview-guide",
+      "stars": "3.4k",
+      "summary": "Java/Spring AI 的 AI 面试官平台：上传简历做分析，文字与实时语音两种模拟面试共用一套评估引擎，知识库 RAG 出题，多模型切换，Docker 部署。",
+      "url": "https://github.com/Snailclimb/interview-guide",
+      "why": "候选里语音模拟面试做得最完整（流式 ASR/TTS、暂停与回声防护），作者是 JavaGuide 维护者，社区最大。"
+    },
+    {
+      "alt": "FoloUp（MIT，招聘方语音面试，依赖 Retell）",
+      "caution": "语音中继只接豆包或 Azure OpenAI Realtime，需云端密钥；社区很小（215 ★）；产品定位偏招聘方。",
+      "growth30": "+11",
+      "lastPush": "2026-10-14",
+      "license": "MIT",
+      "name": "Aural",
+      "rank": 2,
+      "repo": "1146345502/aural-oss",
+      "stars": "215",
+      "summary": "语音、文字、视频三通道 AI 面试平台：用自然语言生成整套面试题与评分标准，练习模式可带职位描述与简历上下文，每题出分与改进建议；中英界面。",
+      "url": "https://github.com/1146345502/aural-oss",
+      "why": "通道最全、有正式 release（v0.1.0 2026-05-24），MIT，练习模式就是“候选人自练”。"
+    },
+    {
+      "alt": "Huntr",
+      "caution": "模拟面试以文字为主，语音只做输入转写、无 AI 语音；中文为主；无正式 release；AGPL。",
+      "growth30": "+23",
+      "lastPush": "2026-10-16",
+      "license": "AGPL-3.0",
+      "name": "OfferPilot",
+      "rank": 3,
+      "repo": "offercontext/offerPilot",
+      "stars": "748",
+      "summary": "本地优先的求职工作台：投递记录、简历版本、按简历与职位描述的文字模拟面试与追问、面试复盘、Offer 对比；浏览器内离线 Whisper 转写。",
+      "url": "https://github.com/offercontext/offerPilot",
+      "why": "“模拟→复盘→下一轮重点”闭环最贴合个人求职者，数据全在本机，几乎每天有推送。"
+    }
+  ],
+  "updatedAt": "2026-10-16"
 }

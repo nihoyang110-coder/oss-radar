@@ -1,11 +1,60 @@
 {
-  "id": "resume",
-  "change": "",
+  "build": {
+    "gap": "没有任何入围项目支持 JIS 样式履歴書・職務経歴書（学歴・職歴年表、志望動機、本人希望欄），也没有中文⇄日文双版简历联动；日文专用项目（kaityo256/yaml_cv、jsonresume-theme-rirekisho）要么 2023 年后停更，要么只有个位数星。",
+    "plan": "以 Reactive Resume 做编辑与存储底座（JSON Resume 兼容），自研一套履歴書・職務経歴書模板与年表字段，版式参考 yaml_cv 的 JIS 样式；按职位改写走 Resume-Matcher（日文提示词）或自有生成脚本，中日双语版本共用一份结构化数据。",
+    "priority": "高",
+    "verdict": "二次开发"
+  },
+  "change": "初次调研：入选 Reactive Resume、Resume-Matcher、Magic Resume，都不懂日式履歴書，判为二次开发（高）；OpenResume、oh-my-cv 超 6 个月无推送出局；RenderCV（MIT，2026-05 最后推送）作备选。星数取 GitHub 当日，近 30 天增长取 OSS Insight 近 28 天统计。",
   "group": "求职与职业",
+  "id": "resume",
   "name": "简历制作",
   "note": "简历编辑器与模板，按职位自动改写；支持中文、日文履歴書・職務経歴書。",
   "order": 25,
-  "status": "待调研",
-  "top": [],
-  "updatedAt": ""
+  "status": "已调研",
+  "top": [
+    {
+      "alt": "Canva / Novorésumé",
+      "caution": "模板全是欧美式，没有 JIS 样式履歴書和職務経歴書；AI 改写要自带 API 密钥；v5→v6 升级需手动迁移。",
+      "growth30": "+1.4k",
+      "lastPush": "2026-10-16",
+      "license": "MIT",
+      "name": "Reactive Resume",
+      "rank": 1,
+      "repo": "reactive-resume/reactive-resume",
+      "stars": "44.4k",
+      "summary": "自托管简历与求职信编辑器：多模板、多语言界面、PDF 导出、可选 AI 改写（自接模型），v6 起带投递跟踪看板，Docker 一键部署。",
+      "url": "https://github.com/reactive-resume/reactive-resume",
+      "why": "简历编辑器里社区最大、维护最勤（当天有推送），MIT，数据自持。"
+    },
+    {
+      "alt": "Jobscan / Rezi",
+      "caution": "匹配分是模型估计，不等于录用概率；输出仍是西式简历结构，不懂履歴書的学歴・職歴栏；首个稳定版 2025-05，此前长期 alpha。",
+      "growth30": "+299",
+      "lastPush": "2026-10-15",
+      "license": "Apache-2.0",
+      "name": "Resume-Matcher",
+      "rank": 2,
+      "repo": "srbhr/Resume-Matcher",
+      "stars": "28.7k",
+      "summary": "本地 AI 简历工坊：把简历对照职位描述打匹配分、高亮关键词、按职位改写简历并生成求职信，支持 100+ 模型含 Ollama 本地，界面有中文与日文。",
+      "url": "https://github.com/srbhr/Resume-Matcher",
+      "why": "“按职位自动改写”做得最直接，界面和内容生成都支持中日文，Docker 镜像现成。"
+    },
+    {
+      "alt": "超级简历 / RenderCV（MIT，YAML→PDF，最近推送 2026-05）",
+      "caution": "许可证非标准：Apache-2.0 之上附加“仅限个人非商业使用，SaaS、嵌入、二开商用须另行授权”，对外提供服务前要取得授权；无日式履歴書。",
+      "growth30": "+532",
+      "lastPush": "2026-10-11",
+      "license": "Apache-2.0 + 非商业附加条款",
+      "name": "Magic Resume",
+      "rank": 3,
+      "repo": "JOYCEQL/magic-resume",
+      "stars": "11.1k",
+      "summary": "中文优先的在线 AI 简历编辑器：所见即所得排版、AI 润色、中英界面，Docker 或 Cloudflare 部署。",
+      "url": "https://github.com/JOYCEQL/magic-resume",
+      "why": "中文简历体验最好、近 28 天 +532 ★ 增速快，首个 release v0.0.1（2026-02-14）已满 4 个月。"
+    }
+  ],
+  "updatedAt": "2026-10-16"
 }

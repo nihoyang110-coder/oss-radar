@@ -1,11 +1,60 @@
 {
-  "id": "career-plan",
-  "change": "",
+  "build": {
+    "gap": "差距诊断有现成（career-ops、Resume-Matcher），但“按目标职位生成学习路线并跟踪进度”没有合格底座：roadmap.sh 许可证非开源且只有开发岗路线，freeCodeCamp 课程固定，AI 学习路径生成器全在 100 ★ 以下且无正式版本；不动产・建筑・宅建领域没有现成课程图谱。",
+    "plan": "差距诊断借 career-ops upskill 与 Resume-Matcher；学习路线按差距项用自有学习闭环（学→定→练→测→析→改）生成，进度与路线记在同一份结构化文件里，每周复盘比对计划与实际；roadmap.sh 只作路线图样式参考。",
+    "priority": "中",
+    "verdict": "自研"
+  },
+  "change": "初次调研：入选 career-ops、Resume-Matcher、freeCodeCamp；判为自研（中）。developer-roadmap（roadmap.sh）许可证为“仅限个人使用”的自定义条款、非 OSI，出局；ossu 只是课程清单不是工具。星数取 GitHub 当日，近 30 天增长取 OSS Insight 近 28 天统计。",
   "group": "求职与职业",
+  "id": "career-plan",
   "name": "职业规划与技能提升",
   "note": "对照目标职位找技能差距，生成学习路线并跟踪进度。",
   "order": 27,
-  "status": "待调研",
-  "top": [],
-  "updatedAt": ""
+  "status": "已调研",
+  "top": [
+    {
+      "alt": "LinkedIn Learning 路径 / Coursera Career",
+      "caution": "只给差距清单，不生成学习路线也不跟踪进度；依赖付费 AI CLI；默认画像是欧美科技岗。",
+      "growth30": "+3.4k",
+      "lastPush": "2026-10-16",
+      "license": "MIT",
+      "name": "career-ops",
+      "rank": 1,
+      "repo": "career-ops-hq/career-ops",
+      "stars": "75.1k",
+      "summary": "AI CLI 里的求职系统，其 upskill 模式汇总所有职位评估报告里的技能差距，连续落选后直接指出该学什么；interview 模式带按时间块排的准备计划。",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "why": "技能差距来自真实职位评估而不是泛泛的岗位画像，模式文件可让 AI CLI 直接改成自己的学习计划。"
+    },
+    {
+      "alt": "Jobscan",
+      "caution": "差距只到关键词层面，不区分可学技能与硬门槛（资格、经验年限）；不做学习计划。",
+      "growth30": "+299",
+      "lastPush": "2026-10-15",
+      "license": "Apache-2.0",
+      "name": "Resume-Matcher",
+      "rank": 2,
+      "repo": "srbhr/Resume-Matcher",
+      "stars": "28.7k",
+      "summary": "简历对照职位描述出匹配分与缺失关键词，中日文界面，可用本地模型。",
+      "url": "https://github.com/srbhr/Resume-Matcher",
+      "why": "最轻量的“目标职位 vs 现状”差距诊断，日文职位描述也能跑。"
+    },
+    {
+      "alt": "Coursera / Udemy",
+      "caution": "课程固定为编程与数学，与不动产、建筑、宅建等领域无关；不会按职位生成路线。",
+      "growth30": "+2.2k",
+      "lastPush": "2026-10-16",
+      "license": "BSD-3-Clause",
+      "name": "freeCodeCamp",
+      "rank": 3,
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "stars": "457.1k",
+      "summary": "自托管的免费学习平台与课程体系：编程、数学、计算机科学分段课程，含练习、认证与学习进度记录。",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+      "why": "开源学习平台里进度跟踪最完整、维护最活跃，可做“学习路线→打卡”的执行层。"
+    }
+  ],
+  "updatedAt": "2026-10-16"
 }

@@ -1,11 +1,60 @@
 {
-  "id": "job-search",
-  "change": "",
+  "build": {
+    "gap": "三者都不覆盖日本本土招聘站（doda、リクナビNEXT、マイナビ転職、エン転職、ハローワーク等），也没有中日双语的匹配打分；JobSpy 只抓不筛，career-ops 只筛不抓日本站，JobSync 只接三家 ATS。",
+    "plan": "日本多站抓取继续自研，借 JobSpy 的统一字段与 Indeed 国家参数补 Indeed JP；去重打分层参考 career-ops 的 A–H 评估维度改成中日双语规则；投递状态统一进 JobSync 看板。",
+    "priority": "高",
+    "verdict": "二次开发"
+  },
+  "change": "初次调研：入选 JobSpy、career-ops、JobSync，均无日本站点，判为二次开发（高）；JobFunnel 已归档出局，AIHawk 仓库已改名 invisible_dots 转做通用网页代理、不再按求职工具评估。星数取 GitHub 当日，近 30 天增长取 OSS Insight 近 28 天统计。",
   "group": "求职与职业",
+  "id": "job-search",
   "name": "职位搜索与聚合",
   "note": "多平台职位抓取、去重、按条件筛选与匹配打分。",
   "order": 26,
-  "status": "待调研",
-  "top": [],
-  "updatedAt": ""
+  "status": "已调研",
+  "top": [
+    {
+      "alt": "Apify 付费抓取 / Indeed 官方合作接口",
+      "caution": "不含 doda、リクナビNEXT、マイナビ等日本本土站；只抓不去重、不打分；LinkedIn 抓取易被限流封号，Indeed/Glassdoor 页面改版时要等上游修复。",
+      "growth30": "+219",
+      "lastPush": "2026-10-15",
+      "license": "MIT",
+      "name": "JobSpy",
+      "rank": 1,
+      "repo": "speedyapply/JobSpy",
+      "stars": "4.5k",
+      "summary": "Python 抓取库：并发抓取 LinkedIn、Indeed、Glassdoor、ZipRecruiter、Google、Bayt、Naukri、BDJobs、HelloWork 九站职位，统一字段输出 DataFrame/CSV，可按国家、远程、发布时间筛选。",
+      "url": "https://github.com/speedyapply/JobSpy",
+      "why": "多站抓取最成熟（2023-09 起 60+ 个版本，PyPI 可装），Indeed/Glassdoor 可切到日本区，统一字段与接口可直接复用到自有多站脚本。"
+    },
+    {
+      "alt": "Teal / Jobscan",
+      "caution": "内置职位源以欧美板块为主，无日本站点；打分靠 LLM 提示词、不可复现；依赖付费 AI CLI 订阅；仓库 2026-04 创建，首个 release 2026-04-07，刚满门槛。",
+      "growth30": "+3.4k",
+      "lastPush": "2026-10-16",
+      "license": "MIT",
+      "name": "career-ops",
+      "rank": 2,
+      "repo": "career-ops-hq/career-ops",
+      "stars": "75.1k",
+      "summary": "在 Claude Code、Codex 等 AI CLI 里本地运行：扫描职位板、把每条职位对照自己的 CV 打 1–5 分并出评估报告，附 ATS 简历、投递跟踪、面试与 offer 阶段模式（仓库已从 santifer 迁到 career-ops-hq 组织）。",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "why": "“搜 + 打分”闭环最完整，近 28 天 +3.4k ★ 仍是赛道里增长最快，README 有日文与中文，MIT。"
+    },
+    {
+      "alt": "Huntr / Teal",
+      "caution": "职位源只有三家 ATS 公司板，没有日本站点和综合招聘网站；无日文界面。",
+      "growth30": "+179",
+      "lastPush": "2026-10-12",
+      "license": "MIT",
+      "name": "JobSync",
+      "rank": 3,
+      "repo": "Gsync/jobsync",
+      "stars": "1.4k",
+      "summary": "Docker 自托管求职助手：定时从 Greenhouse、Lever、Ashby 公司板抓新职位，先本地相关度排序再用 AI 打匹配分，入库到投递跟踪器；AI 可用 Ollama 本地跑，带 MCP 服务。",
+      "url": "https://github.com/Gsync/jobsync",
+      "why": "唯一把“自动发现→打分→跟踪”做成自托管产品且数据留本地，首个 release v1.1.0（2026-02-28）已满 4 个月。"
+    }
+  ],
+  "updatedAt": "2026-10-16"
 }
