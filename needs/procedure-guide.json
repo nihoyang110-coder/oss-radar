@@ -1,0 +1,13 @@
+{
+  "id": "procedure-guide",
+  "name": "手续资料可视化导览",
+  "group": "知识与资料",
+  "order": 180,
+  "note": "将既有手续资料组织为可点击路线，区分办理角色、材料、结果与证据边界。",
+  "status": "待调研",
+  "top": [],
+  "build": "",
+  "change": "",
+  "updatedAt": "",
+  "loop": ""
+}
